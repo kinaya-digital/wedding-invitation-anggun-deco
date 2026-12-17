@@ -7,7 +7,6 @@ const weddingConfig = {
     groom: { fullName:"DEDE KOMARA", nickname:"DECO", father:"ADE KUSBAYAN", mother:"YANI MARYANI", birthOrder:6 }
   },
   event: { dateTime:"2026-12-26T07:30:00+07:00", mapUrl:"https://maps.app.goo.gl/xpsguVt1j2Xkp4fy8?g_st=ic", address:"Kp. Bojong Kanyere, RT 05/RW 04, Rancapanggung, Cililin" },
-  contact: { rsvpWhatsApp:"60176410838" },
   media: {
     gallery:["image/IMG_4201.JPEG","image/IMG_4216.JPEG","image/IMG_4220.JPEG","image/IMG_4221.JPEG","image/IMG_4229.JPEG","image/IMG_4258.JPEG","image/IMG_4263.JPEG","image/IMG_4269.JPEG","image/IMG_4350.JPEG","image/IMG_4377.JPEG","image/IMG_4439.JPEG","image/IMG_4452.JPEG"],
     audio:"media/music.mp3"
@@ -183,48 +182,6 @@ function setupGallery(){
   });
 }
 
-function setupRsvp(){
-  $("#rsvpForm").addEventListener("submit",event=>{
-    event.preventDefault();
-    const data=new FormData(event.currentTarget);
-    const name=String(data.get("name")).trim();
-    const guests=String(data.get("guests"));
-    const status=String(data.get("status"));
-    const message=String(data.get("message")).trim()||"-";
-    if(!name){showToast("Nama tamu wajib diisi");return}
-    const text=`Assalamu'alaikum, saya ingin mengonfirmasi kehadiran pada acara pernikahan Anggun & Deco.\n\nNama: ${name}\nJumlah Tamu: ${guests}\nKonfirmasi: ${status==="Hadir"?"Hadir":"Tidak Hadir"}\nPesan: ${message}\n\nTerima kasih.`;
-    window.open(`https://wa.me/${weddingConfig.contact.rsvpWhatsApp}?text=${encodeURIComponent(text)}`,"_blank","noopener,noreferrer");
-  });
-}
-
-function setupGuestbook(){
-  const key="anggunDecoGuestbook";
-  const form=$("#guestbookForm"), list=$("#guestbookList");
-  function load(){
-    let entries=[];
-    try{entries=JSON.parse(localStorage.getItem(key)||"[]")}catch(_){entries=[]}
-    list.innerHTML="";
-    if(!entries.length){list.innerHTML='<p class="guestbook-empty">Belum ada ucapan yang tersimpan di perangkat ini.</p>';return}
-    entries.slice().reverse().forEach(entry=>{
-      const item=document.createElement("article");item.className="guestbook-item";
-      const name=document.createElement("strong");name.textContent=entry.name;
-      const message=document.createElement("p");message.textContent=entry.message;
-      item.append(name,message);list.appendChild(item);
-    });
-  }
-  form.addEventListener("submit",event=>{
-    event.preventDefault();
-    const data=new FormData(form);
-    const name=String(data.get("name")).trim(),message=String(data.get("message")).trim();
-    if(!name||!message){showToast("Nama dan ucapan wajib diisi");return}
-    let entries=[];
-    try{entries=JSON.parse(localStorage.getItem(key)||"[]")}catch(_){entries=[]}
-    entries.push({name,message,createdAt:new Date().toISOString()});
-    try{localStorage.setItem(key,JSON.stringify(entries));form.reset();load();showToast("Ucapan tersimpan di perangkat ini")}catch(_){showToast("Ucapan tidak dapat disimpan")}
-  });
-  load();
-}
-
 function setupReveal(){
   const observer=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}});
@@ -241,8 +198,6 @@ document.addEventListener("DOMContentLoaded",()=>{
   setupCopyButtons();
   setupQRCode();
   setupGallery();
-  setupRsvp();
-  setupGuestbook();
   setupReveal();
   startCountdown();
   $("#openInvitation").addEventListener("click",openInvitation);

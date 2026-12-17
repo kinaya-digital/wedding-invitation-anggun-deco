@@ -42,7 +42,7 @@
       <a href="#couple" aria-label="Mempelai"><span>♡</span><small>Mempelai</small></a>
       <a href="#event" aria-label="Acara"><span>◇</span><small>Acara</small></a>
       <a href="#gallery" aria-label="Galeri"><span>▧</span><small>Galeri</small></a>
-      <a href="#rsvp" aria-label="RSVP"><span>✉</span><small>RSVP</small></a>
+      <a href="#rsvp" aria-label="Sampaikan pesan"><span>✉</span><small>Pesan</small></a>
     </nav>
 
     <section class="section hero" id="hero">
@@ -193,37 +193,15 @@
       </div>
     </section>
 
-    <section class="section rsvp" id="rsvp" aria-labelledby="rsvpTitle">
+    <section class="section guestbook" id="rsvp" aria-labelledby="guestbookTitle">
       <div class="section-heading reveal">
-        <p class="eyebrow">Konfirmasi Kehadiran</p>
-        <h2 id="rsvpTitle">RSVP</h2>
-        <p>Batas konfirmasi: 25 Desember 2026</p>
+        <p class="eyebrow">Doa, Ucapan &amp; Pesan</p>
+        <h2 id="guestbookTitle">Sampaikan Pesan Pada Kedua Mempelai</h2>
+        <p>Tinggalkan doa dan ucapan terbaik untuk Anggun &amp; Deco.</p>
       </div>
-      <form class="form-card reveal" id="rsvpForm">
-        <label>Nama tamu<input type="text" name="name" required autocomplete="name"></label>
-        <label>Jumlah tamu yang hadir<input type="number" name="guests" min="1" max="20" value="1" required></label>
-        <fieldset>
-          <legend>Status kehadiran</legend>
-          <label><input type="radio" name="status" value="Hadir" checked> Hadir</label>
-          <label><input type="radio" name="status" value="Tidak dapat hadir"> Tidak dapat hadir</label>
-        </fieldset>
-        <label>Pesan (opsional)<textarea name="message" rows="4"></textarea></label>
-        <button class="button button--primary" type="submit">Konfirmasi via WhatsApp</button>
-      </form>
-    </section>
-
-    <section class="section guestbook" aria-labelledby="guestbookTitle">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Kirim Doa &amp; Ucapan</p>
-        <h2 id="guestbookTitle">Buku Ucapan</h2>
-        <p>Ucapan tersimpan pada perangkat/browser ini dan belum otomatis terkirim kepada pasangan.</p>
+      <div class="commentbox-card reveal">
+        <div class="commentbox"></div>
       </div>
-      <form class="form-card reveal" id="guestbookForm">
-        <label>Nama<input type="text" name="name" required autocomplete="name"></label>
-        <label>Ucapan/doa<textarea name="message" rows="4" required></textarea></label>
-        <button class="button button--primary" type="submit">Simpan Ucapan</button>
-      </form>
-      <div class="guestbook-list" id="guestbookList" aria-live="polite"></div>
     </section>
 
     <section class="section hashtag reveal" aria-label="Hashtag pernikahan">
@@ -286,5 +264,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="js/script.js?v=enhancement-20261216-2"></script>
+  <script src="https://unpkg.com/commentbox.io/dist/commentBox.min.js"></script>
+  <script>commentBox('5757984948879360-proj')</script>
 </body>
 </html>
